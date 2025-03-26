@@ -1,4 +1,4 @@
-##  English |  [简体中文](https://gitee.com/raoyutian/paddle-ocrsharp/blob/master/README.md)|[Version update record](https://gitee.com/raoyutian/paddle-ocrsharp/blob/master/doc/README_update.md)
+##  English |  [简体中文](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/README.md)|[Version update record](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_update.md)
 
 ## 1、Introduce
 
@@ -18,7 +18,7 @@ PaddleOCRSharp  currently supports the following net frameworks:
 ```
 net35;net40;net45;net451;net452;net46;net461;net462;net47;net471;net472;net48;
 netstandard2.0;netcoreapp3.1;
-net5.0;net6.0;net7.0;
+net5.0;net6.0;net7.0;net8.0;net9.0;
 
 ```
 
@@ -79,7 +79,7 @@ var imagebyte = File.ReadAllBytes(ofd.FileName);
 
 
 
-[All  parameters](https://gitee.com/raoyutian/paddle-ocrsharp/blob/master/PaddleOCRSharp/OCRParameter.cs)
+[All  parameters](https://gitee.com/raoyutian/net7.0;/blob/master/PaddleOCRSharp/OCRParameter.cs)
 
 [PaddleOCR official  parameters]](https://gitee.com/paddlepaddle/PaddleOCR/tree/release/2.4/deploy/cpp_infer)
 
@@ -107,7 +107,7 @@ See Microsoft documentation for specific framework description[Target framework 
  <TargetFrameworks>
 net35;net40;net45;net451;net452;net46;net461;net462;net47;net471;net472;net48;
 netstandard2.0;netcoreapp3.1;
-net5.0;net6.0;net7.0;
+net5.0;net6.0;net7.0;net8.0;net9.0;
 </TargetFrameworks>
 ```
 
@@ -138,10 +138,10 @@ net5.0;net6.0;net7.0;
 
 ```
 
-[C++example code](https://gitee.com/raoyutian/paddle-ocrsharp/blob/master/PaddleOCRDemo/PaddleOCRCppDemo/PaddleOCRCppDemo.cpp)
+[C++example code](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/PaddleOCRDemo/PaddleOCRCppDemo/PaddleOCRCppDemo.cpp)
 
 
-## 5、[Common problems and Solutions](https://gitee.com/raoyutian/paddle-ocrsharp/blob/master/doc/README_question_en.md)
+## 5、[Common problems and Solutions](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_question_en.md)
 ---------------------------------------------------------------------------------------------------------------------
 ### if you like it,starred it.
 
