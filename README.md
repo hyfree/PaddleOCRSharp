@@ -61,7 +61,7 @@ Demo                //该文件夹包含OCR示例Demo文件夹
  
 #### 2. .NET版编译
 
-[.NET版编译](https://gitee.com/raoyutian/paddleocrsharp/blob/master/doc/Csharp.md) 
+[.NET版编译](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/Csharp.md) 
 
 
 ## 使用与部署
@@ -69,11 +69,11 @@ Demo                //该文件夹包含OCR示例Demo文件夹
 
 #### 1. [C++使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Cpp) 
 
-#### 2. [.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/paddleocrsharp/blob/master/doc/UseInCsharp.md) 
+#### 2. [.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/UseInCsharp.md) 
 
-#### 3. [python使用PaddleOCR](https://gitee.com/raoyutian/paddleocrsharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
+#### 3. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
 
-#### 4. [Go使用PaddleOCR](https://gitee.com/raoyutian/paddleocrsharp/blob/master/Demo/Go/PaddleOCRgo.go) 
+#### 4. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/Go/PaddleOCRgo.go) 
 
 #### 5. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
 
