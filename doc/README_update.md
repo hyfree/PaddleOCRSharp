@@ -31,19 +31,6 @@
 6.修复det部分检测参数修改无效问题;
 
 
-1..NET库PaddleOCRSharp.dll增加图像内存指针接口，对于视频帧Mat、bmp等不用转BMP可以直传对象指针，减少对象转换与内存拷贝;
- python\C++\GO等语言直接调用 PaddleOCR.dll的不用更新，接口早已存在;
-
-2..NET库PaddleOCRSharp.dll增加.NET9.0框架支持;
-
-3.优化PaddleOCR推理性能，CPU与GPU性能均大幅提高70%以上，GPU版本提高70%~200%，相对上一版本;
-
-4.增加ARM架构的CPU版本支持;
-
-5.增加linux版本CPU加速适配。支持x86\ARM64CPU;
-
-
-
 ###  v4.4.0 （2024-08-13）
 
 1.跨平台支持Linux。
