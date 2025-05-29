@@ -33,7 +33,7 @@
 |cls_thresh        |float |0.9 | 方向分类器的得分阈值|
 |cls_batch_num     |int   |1 | 方向分类器batchsize|
 |rec_batch_num     |int   |6 | 识别模型batchsize，适当调大，可以加快速度|
-|rec_img_h         |int   |48 | 识别模型输入图像高度，v2模型需要设置位32|
+|rec_img_h         |int   |48 | 识别模型输入图像高度，v2模型需要设置为32|
 |rec_img_w         |int   |320 | 识别模型输入图像宽度|
 |show_img_vis      |bool  |false | 是否显示预测结果|
 |use_tensorrt      |bool  |false | 使用GPU预测时，是否启动tensorrt，默认false|
