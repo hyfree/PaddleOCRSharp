@@ -10,7 +10,7 @@
       netstandard2.0;
       net6.0;net7.0;net8.0;net9.0
     </TargetFrameworks>
-	   <PackageTags>OCR;Paddle;AI;CV;PaddleOCR;character recognition;NET;Csharp;YingTian</PackageTags>
+	   <PackageTags>OCR;Paddle;AI;CV;PaddleOCR;character recognition;NET;Csharp;</PackageTags>
 	  <IsPublishable>False</IsPublishable>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 	  <Authors>raoyutian</Authors>
@@ -20,9 +20,9 @@
     <PackageProjectUrl>https://github.com/raoyutian/PaddleOCRSharp</PackageProjectUrl>
     <RepositoryUrl>https://github.com/raoyutian/PaddleOCRSharp</RepositoryUrl>
 	  <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-	  <AssemblyVersion>4.5.0.1</AssemblyVersion>
-	  <FileVersion>4.5.0.1</FileVersion>
-	  <Version>4.5.0.1</Version>
+	  <AssemblyVersion>5.0.0.1</AssemblyVersion>
+	  <FileVersion>5.0.0.1</FileVersion>
+	  <Version>5.0.0.1</Version>
 	  <Platforms>x64;AnyCPU;ARM64</Platforms>
     <PackageIcon>ico.png</PackageIcon>
 	  <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
@@ -51,7 +51,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Paddle.Runtime.win_x64" Version="2.6.1.1" Publish="True" />
+    <PackageReference Include="Paddle.Runtime.win_x64" Version="3.0.0" Publish="True" />
   </ItemGroup>
   
   
