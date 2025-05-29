@@ -84,7 +84,7 @@ namespace PaddleOCRSharp
             if (!Directory.Exists(config.det_infer) && parameter.det) throw new DirectoryNotFoundException(config.det_infer);
             if (!Directory.Exists(config.cls_infer) && parameter.cls) throw new DirectoryNotFoundException(config.cls_infer);
             if (!Directory.Exists(config.rec_infer)) throw new DirectoryNotFoundException(config.rec_infer);
-            if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
+            //if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
            bool sucess = Initialize(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameter);
             if(!sucess) throw new Exception("Initialize err:" + GetLastError());
            
@@ -116,7 +116,7 @@ namespace PaddleOCRSharp
             if (!Directory.Exists(config.det_infer) && parameter.det) throw new DirectoryNotFoundException(config.det_infer);
             if (!Directory.Exists(config.cls_infer) && parameter.cls) throw new DirectoryNotFoundException(config.cls_infer);
             if (!Directory.Exists(config.rec_infer)) throw new DirectoryNotFoundException(config.rec_infer);
-            if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
+            //if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
             parameter = null;
             bool sucess = Initializejson(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameterjson);
             if (!sucess) throw new Exception("Initialize err:" + GetLastError());
@@ -132,15 +132,15 @@ namespace PaddleOCRSharp
 #if NET35
                 rootpath=rootpath.TrimEnd('\\');
                 string modelPathroot = rootpath + @"/inference";
-                config.det_infer = modelPathroot + @"/ch_PP-OCRv4_det_infer";
+                config.det_infer = modelPathroot + @"/PP-OCRv5_mobile_det_infer";
                 config.cls_infer = modelPathroot + @"/ch_ppocr_mobile_v2.0_cls_infer";
-                config.rec_infer = modelPathroot + @"/ch_PP-OCRv4_rec_infer";
+                config.rec_infer = modelPathroot + @"/PP-OCRv5_mobile_rec_infer";
                 config.keys = modelPathroot + @"/ppocr_keys.txt";
 #else
-                string modelPathroot =Path.Combine( rootpath ,"inference");
-                config.det_infer = Path.Combine(modelPathroot,"ch_PP-OCRv4_det_infer");
+            string modelPathroot =Path.Combine( rootpath ,"inference");
+                config.det_infer = Path.Combine(modelPathroot, "PP-OCRv5_mobile_det_infer");
                 config.cls_infer = Path.Combine(modelPathroot, "ch_ppocr_mobile_v2.0_cls_infer");
-                config.rec_infer = Path.Combine(modelPathroot , "ch_PP-OCRv4_rec_infer");
+                config.rec_infer = Path.Combine(modelPathroot , "PP-OCRv5_mobile_rec_infer");
                 config.keys = Path.Combine(modelPathroot , "ppocr_keys.txt");
 #endif
                return config;

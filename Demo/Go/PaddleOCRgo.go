@@ -55,9 +55,9 @@ if err != nil {
     fmt.Println(err)
 }
 
-Initjson.Call(strPtr(root+"\\inference\\ch_PP-OCRv4_det_infer"),
+Initjson.Call(strPtr(root+"\\inference\\PP-OCRv5_mobile_det_infer"),
 strPtr(root+"\\inference\\ch_ppocr_mobile_v2.0_cls_infer"),
-strPtr(root+"\\inference\\ch_PP-OCRv4_rec_infer"),
+strPtr(root+"\\inference\\PP-OCRv5_mobile_rec_infer"),
 strPtr(root+"\\inference\\ppocr_keys.txt"),strPtr(string(jsonconfig)))//调用Initializejson方法进行初始化
 
 //启用单字节编码返回json串（默认为Unicode，有空格，go不能显示全）
