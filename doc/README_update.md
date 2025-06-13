@@ -25,6 +25,11 @@
 
 4.增加识别PDF文件功能
 
+5.升级cls模型默认为PP-LCNet_x1_0_textline_ori_infer模型
+
+6.升级表格识别默认的文字识别检测模型为PP-OCRv5_mobile
+
+
 
 ###  v5.0.0 （2025-05-21）
 
