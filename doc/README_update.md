@@ -14,6 +14,18 @@
 增加表格分类模块
 
 
+###  （发版计划）
+
+
+1.支持创建多个OCR引擎实例，可以在同一个进程使用不同的模型
+
+2.修复Paddle底层跨线程使用报错的问题
+
+3.新增接口 ** public OCRResult DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
+
+4.增加识别PDF文件功能
+
+
 ###  v5.0.0 （2025-05-21）
 
 
