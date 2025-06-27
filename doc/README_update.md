@@ -21,14 +21,17 @@
 
 2.修复Paddle底层跨线程使用报错的问题
 
-3.新增接口 ** public OCRResult DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
+3.新增接口 ** DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
 
-4.增加识别PDF文件功能
+4.修复CPU版本win7下底层库Paddle缺少依赖问题。
 
 5.升级cls模型默认为PP-LCNet_x1_0_textline_ori_infer模型
 
 6.升级表格识别默认的文字识别检测模型为PP-OCRv5_mobile
 
+7.优化PaddleOCR.dll自动加载路径
+
+8.增加PaddleOCRSharp.PDF扩展库用于识别PDF文件
 
 
 ###  v5.0.0 （2025-05-21）
