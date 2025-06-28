@@ -3,11 +3,8 @@
 
 ###  （计划）
 
-支持多实例
 
 适配新表格模型
-
-增加文档校正模块
 
 增加印章识别模块
 
@@ -17,21 +14,28 @@
 ###  （发版计划）
 
 
-1.支持创建多个OCR引擎实例，可以在同一个进程使用不同的模型
+1.新增支持创建多个OCR引擎实例，可以在同一个进程使用不同的模型
 
-2.修复Paddle底层跨线程使用报错的问题
+    engine1 = new PaddleOCREngine("中文模型配置");
+    engine2 = new PaddleOCREngine("法语模型配置");
+    engine3 = new PaddleOCREngine("英语模型配置");
 
-3.新增接口 ** DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
+2.新增接口 ** DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
 
-4.修复CPU版本win7下底层库Paddle缺少依赖问题。
+3.新增PaddleOCRSharp.PDF扩展库用于识别PDF文件
 
-5.升级cls模型默认为PP-LCNet_x1_0_textline_ori_infer模型
+4.升级cls模型默认为PP-LCNet_x1_0_textline_ori_infer模型
 
-6.升级表格识别默认的文字识别检测模型为PP-OCRv5_mobile
+5.升级表格识别默认的文字识别检测模型为PP-OCRv5_mobile
 
-7.优化PaddleOCR.dll自动加载路径
+6.优化PaddleOCR.dll自动加载路径
+  
+    支持把非托管dll和模型文件夹同时放在任意一个子目录下。 
+    修复asp.net framework项目默认自动加载依赖找不到PaddeOCR问题。
 
-8.增加PaddleOCRSharp.PDF扩展库用于识别PDF文件
+7.修复Paddle底层跨线程使用报错的问题
+
+8.修复Paddle底层在CPU版本win7下缺少依赖问题。
 
 
 ###  v5.0.0 （2025-05-21）
