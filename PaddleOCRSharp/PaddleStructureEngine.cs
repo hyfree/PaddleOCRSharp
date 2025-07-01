@@ -87,11 +87,9 @@ namespace PaddleOCRSharp
             if (string.IsNullOrEmpty(parameterjson))
             {
                 parameterjson = GetRootDirectory();
-#if NET35
-                parameterjson += @"\inference\PaddleOCRStructure.config.json";
-#else
-                parameterjson =Path.Combine( parameterjson ,"inference","PaddleOCRStructure.config.json");    
-#endif
+ 
+                parameterjson = Path.Combine(Path.Combine(parameterjson, "inference"), "PaddleOCRStructure.config.json");
+             
                 if (!File.Exists(parameterjson)) throw new FileNotFoundException(parameterjson);
                 parameterjson = File.ReadAllText(parameterjson);
             }
@@ -107,25 +105,15 @@ namespace PaddleOCRSharp
         private StructureModelConfig GetDefaultConfig(string rootpath)
         {
             StructureModelConfig config = new StructureModelConfig();
-#if NET35
-            string modelPathroot = rootpath + @"/inference";
-            config.det_infer = modelPathroot + @"/ch_PP-OCRv4_det_infer";
-            config.rec_infer = modelPathroot + @"/ch_PP-OCRv4_rec_infer";
-            config.keys = modelPathroot + @"/ppocr_keys.txt";
-            config.table_model_dir = modelPathroot + @"/ch_ppstructure_mobile_v2.0_SLANet_infer";
-            config.table_char_dict_path = modelPathroot + @"/table_structure_dict_ch.txt";
-#else
-                string modelPathroot =Path.Combine( rootpath ,"inference");
-                config.det_infer = Path.Combine(modelPathroot,"ch_PP-OCRv4_det_infer");
-                config.rec_infer = Path.Combine(modelPathroot , "ch_PP-OCRv4_rec_infer");
+            string modelPathroot =Path.Combine( rootpath ,"inference");
+                config.det_infer = Path.Combine(modelPathroot, "PP-OCRv5_mobile_det_infer");
+                config.rec_infer = Path.Combine(modelPathroot , "PP-OCRv5_mobile_rec_infer");
                 config.keys = Path.Combine(modelPathroot , "ppocr_keys.txt");
                 config.table_model_dir = Path.Combine(modelPathroot,"ch_ppstructure_mobile_v2.0_SLANet_infer");
                 config.table_char_dict_path = Path.Combine(modelPathroot,"table_structure_dict_ch.txt");
-#endif
+ 
             return config;
         }
-
-
         /// <summary>
         /// 对图像文件进行表格文本识别
         /// </summary>
@@ -228,7 +216,7 @@ namespace PaddleOCRSharp
         /// <summary>
         /// 释放对象
         /// </summary>
-        public override void Dispose()
+        public  void Dispose()
         {
             FreeStructureEngine();
         }

@@ -27,18 +27,18 @@ extern "C" {
 	/// 是否使用json格式返回结果，默认false
 	/// </summary>
 	/// <param name="useANSI"></param>
-	__declspec(dllimport) void EnableJsonResult(bool enable);
+	__declspec(dllimport) void EnableJsonResult(uintptr_t engine_p, bool enable);
 
 	/// <summary>
 	/// 是否启用检测结果矩形处理，默认false
 	/// </summary>
 	/// <param name="useANSI"></param>
-	__declspec(dllimport) void libEnableDetUseRect(bool enable);
+	__declspec(dllimport) void libEnableDetUseRect(uintptr_t engine_p, bool enable);
 	/// <summary>
 	/// 动态修改参数
 	/// </summary>
 	/// <param name="parameter"></param>
-	__declspec(dllimport) bool libModifyParameter(ModifyParameter parameter);
+	__declspec(dllimport) bool libModifyParameter(uintptr_t engine_p, ModifyParameter parameter);
 	
 	/// <summary>
 	/// 文字识别引擎初始化
@@ -49,7 +49,7 @@ extern "C" {
 	/// <param name="keys">字典全路径</param>
 	/// <param name="parameter">识别参数对象</param>
 	/// <returns></returns>
-	__declspec(dllimport) bool Initialize(char* det_infer, char* cls_infer, char* rec_infer, char* keys, OCRParameter parameter);
+	__declspec(dllimport) uintptr_t Initialize(char* det_infer, char* cls_infer, char* rec_infer, char* keys, OCRParameter parameter);
 	/// <summary>
 	/// PaddleOCREngine引擎初始化
 	/// </summary>
@@ -59,27 +59,27 @@ extern "C" {
 	/// <param name="keys">字典全路径</param>
 	/// <param name="parameterjson">识别参数对象json字符串</param>
 	/// <returns></returns>
-	__declspec(dllimport) bool Initializejson(char* modelPath_det_infer, char* modelPath_cls_infer, char* modelPath_rec_infer, char* keys, char* parameterjson);
+	__declspec(dllimport) uintptr_t Initializejson(char* modelPath_det_infer, char* modelPath_cls_infer, char* modelPath_rec_infer, char* keys, char* parameterjson);
 	/// <summary>
 	/// 文本检测识别-图像文件路径
 	/// </summary>
 	/// <param name="imagebytedata">图像文件路径</param>
 	/// <returns></returns>
-	__declspec(dllimport) char* Detect(char* imagefile);
+	__declspec(dllimport) char* Detect(uintptr_t engine_p, char* imagefile);
 
 	/*/// <summary>
 	/// 文本检测识别-OpenCV Mat
 	/// </summary>
 	/// <param name="cvmat">Mat对象</param>
 	/// <returns></returns>
-	__declspec(dllimport)char* DetectMat(cv::Mat& cvmat);*/
+	__declspec(dllimport)char* DetectMat(uintptr_t engine_p,cv::Mat& cvmat);*/
 	/// <summary>
 	/// 文本检测识别-图像字节流
 	/// </summary>
 	/// <param name="imagebytedata">图像字节流</param>
 	/// <param name="size">图像字节流长度</param>
 	/// <returns></returns>
-	__declspec(dllimport) char* DetectByte(char* imagebytedata, size_t* size);
+	__declspec(dllimport) char* DetectByte(uintptr_t engine_p, char* imagebytedata, size_t* size);
 
 	/// <summary>
 	/// 文本检测识别-图像字节流
@@ -89,19 +89,19 @@ extern "C" {
 	///  <param name="nHeight">图像高度</param>
 	///  <param name="nChannel">图像通道数</param>
 	/// <returns></returns>
-	__declspec(dllimport) char* DetectByteData(const char* img, int nWidth, int nHeight, int nChannel);
+	__declspec(dllimport) char* DetectByteData(uintptr_t engine_p, const char* img, int nWidth, int nHeight, int nChannel);
 
 	/// <summary>
 	/// 文本检测识别-图像base64
 	/// </summary>
 	/// <param name="imagebase64">图像base64</param>
 	/// <returns></returns>
-	__declspec(dllimport) char* DetectBase64(char* imagebase64);
+	__declspec(dllimport) char* DetectBase64(uintptr_t engine_p, char* imagebase64);
 
 	/// <summary>
 	/// 释放引擎对象
 	/// </summary>
-	__declspec(dllimport) void FreeEngine();
+	__declspec(dllimport) void FreeEngine(uintptr_t engine_p);
 
 
 	/// <summary>
