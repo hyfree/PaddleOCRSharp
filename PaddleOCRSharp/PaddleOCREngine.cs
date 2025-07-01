@@ -11,13 +11,12 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Runtime.InteropServices;
-using System;
-using System.Linq;
 using System.IO;
-
+using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace PaddleOCRSharp
 {
@@ -27,32 +26,39 @@ namespace PaddleOCRSharp
     public class PaddleOCREngine : EngineBase
     {
         #region PaddleOCR API
+        /// <summary>
+        /// 非托管推理引擎实例内存地址
+        /// </summary>
+        protected ulong enginePtr { get; set; }
 
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern bool Initialize(string det_infer, string cls_infer, string rec_infer, string keys, OCRParameter parameter);
+        internal static extern ulong Initialize(string det_infer, string cls_infer, string rec_infer, string keys, OCRParameter parameter);
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern bool Initializejson(string det_infer, string cls_infer, string rec_infer, string keys, string parameterjson);
+        internal static extern ulong Initializejson(string det_infer, string cls_infer, string rec_infer, string keys, string parameterjson);
+       
+        [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectMat(ulong enginePtr, IntPtr cvmat);
+        
+        [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr Detect(ulong enginePtr, string imagefile);
 
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr Detect(string imagefile);
+        internal static extern IntPtr DetectByte(ulong enginePtr, byte[] imagebytedata, long size);
 
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr DetectByte(byte[] imagebytedata, long size);
-
-        [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr DetectBase64(string imagebase64);
+        internal static extern IntPtr DetectBase64(ulong enginePtr, string imagebase64);
       
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr DetectByteData(IntPtr imgPtr, int nWidth, int nHeight, int nChannel);
+        internal static extern IntPtr DetectByteData(ulong enginePtr, IntPtr imgPtr, int nWidth, int nHeight, int nChannel);
 
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern void FreeEngine();
+        internal static extern void FreeEngine(ulong enginePtr);
 
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern bool libModifyParameter(ModifyParameter parameter);
+        internal static extern bool libModifyParameter(ulong enginePtr, ModifyParameter parameter);
       
         [DllImport(dllName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern bool libEnableDetUseRect(bool enable);
+        internal static extern bool libEnableDetUseRect(ulong enginePtr, bool enable);
 
         #endregion
 
@@ -80,14 +86,8 @@ namespace PaddleOCRSharp
             if (parameter == null) parameter = new OCRParameter();
             string root = GetRootDirectory();
             if (config == null) config = GetDefaultConfig(root);
-            
-            if (!Directory.Exists(config.det_infer) && parameter.det) throw new DirectoryNotFoundException(config.det_infer);
-            if (!Directory.Exists(config.cls_infer) && parameter.cls) throw new DirectoryNotFoundException(config.cls_infer);
-            if (!Directory.Exists(config.rec_infer)) throw new DirectoryNotFoundException(config.rec_infer);
-            //if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
-           bool sucess = Initialize(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameter);
-            if(!sucess) throw new Exception("Initialize err:" + GetLastError());
-           
+            enginePtr = Initialize(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameter);
+            if (enginePtr == 0) throw new Exception("Initialize err：" + GetLastError());
         }
         /// <summary>
         /// PaddleOCR识别引擎对象初始化
@@ -103,23 +103,14 @@ namespace PaddleOCRSharp
             if (string.IsNullOrEmpty(parameterjson))
             {
                 parameterjson = root;
-#if NET35
-                parameterjson += @"/inference/PaddleOCR.config.json";
-#else
-                parameterjson =Path.Combine(parameterjson, "inference", "PaddleOCR.config.json");
-#endif
+ 
+                parameterjson = Path.Combine(Path.Combine(parameterjson, "inference"), "PaddleOCR.config.json");
+ 
                 if (!File.Exists(parameterjson)) throw new FileNotFoundException(parameterjson);
                 parameterjson = File.ReadAllText(parameterjson);
             }
-            var parameter = JsonHelper.DeserializeObject<OCRParameter>(parameterjson);
-
-            if (!Directory.Exists(config.det_infer) && parameter.det) throw new DirectoryNotFoundException(config.det_infer);
-            if (!Directory.Exists(config.cls_infer) && parameter.cls) throw new DirectoryNotFoundException(config.cls_infer);
-            if (!Directory.Exists(config.rec_infer)) throw new DirectoryNotFoundException(config.rec_infer);
-            //if (!File.Exists(config.keys)) throw new FileNotFoundException(config.keys);
-            parameter = null;
-            bool sucess = Initializejson(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameterjson);
-            if (!sucess) throw new Exception("Initialize err:" + GetLastError());
+            enginePtr = Initializejson(config.det_infer, config.cls_infer, config.rec_infer, config.keys, parameterjson);
+            if (enginePtr == 0) throw new Exception("Initialize err：" + GetLastError());
         }
 
         /// <summary>
@@ -129,23 +120,26 @@ namespace PaddleOCRSharp
         private OCRModelConfig GetDefaultConfig(string rootpath )
         {
             OCRModelConfig config = new OCRModelConfig();
-#if NET35
-                rootpath=rootpath.TrimEnd('\\');
-                string modelPathroot = rootpath + @"/inference";
-                config.det_infer = modelPathroot + @"/PP-OCRv5_mobile_det_infer";
-                config.cls_infer = modelPathroot + @"/ch_ppocr_mobile_v2.0_cls_infer";
-                config.rec_infer = modelPathroot + @"/PP-OCRv5_mobile_rec_infer";
-                config.keys = modelPathroot + @"/ppocr_keys.txt";
-#else
-            string modelPathroot =Path.Combine( rootpath ,"inference");
+                 string modelPathroot =Path.Combine( rootpath ,"inference");
                 config.det_infer = Path.Combine(modelPathroot, "PP-OCRv5_mobile_det_infer");
-                config.cls_infer = Path.Combine(modelPathroot, "ch_ppocr_mobile_v2.0_cls_infer");
+                config.cls_infer = Path.Combine(modelPathroot, "ch_ppocr_mobile_v5.0_cls_infer");
                 config.rec_infer = Path.Combine(modelPathroot , "PP-OCRv5_mobile_rec_infer");
                 config.keys = Path.Combine(modelPathroot , "ppocr_keys.txt");
-#endif
                return config;
         }
 
+        /// <summary>
+        /// 对Mat进行文本识别
+        /// </summary>
+        /// <param name="p_cvmat">Mat对象指针</param>
+        /// <returns>OCR识别结果</returns>
+        public OCRResult DetectText(IntPtr p_cvmat)
+        {
+            ZeroThrow(enginePtr);
+            if (p_cvmat== IntPtr.Zero) new ArgumentNullException(nameof(p_cvmat));
+            var ptrResult = DetectMat(enginePtr, p_cvmat);
+            return ConvertResult(ptrResult);
+        }
         /// <summary>
         /// 对图像文件进行文本识别
         /// </summary>
@@ -153,9 +147,10 @@ namespace PaddleOCRSharp
         /// <returns>OCR识别结果</returns>
         public OCRResult DetectText(string imagefile)
         {
+            ZeroThrow(enginePtr);
+            if (string.IsNullOrEmpty(imagefile)) new ArgumentNullException(nameof(imagefile));
             if (!File.Exists(imagefile)) throw new Exception($"文件{imagefile}不存在");
-            var ptrResult = Detect(imagefile);
-           
+            var ptrResult = Detect(enginePtr,imagefile);
             return ConvertResult(ptrResult);
         }
 
@@ -166,9 +161,10 @@ namespace PaddleOCRSharp
         /// <returns>OCR识别结果</returns>
         public OCRResult DetectText(Bitmap image)
         {
-            if (image == null) throw new ArgumentNullException("image");
+            ZeroThrow(enginePtr);
+            if (image == null) throw new ArgumentNullException(nameof(image));
             var imagebyte = ImageToBytes(image);
-            var result = DetectText(imagebyte);
+            var result = DetectText( imagebyte);
             imagebyte = null;
             return result;
         }
@@ -180,8 +176,9 @@ namespace PaddleOCRSharp
         /// <returns>OCR识别结果</returns>
         public OCRResult DetectText(byte[] imagebyte)
         {
-            if (imagebyte == null) throw new ArgumentNullException("imagebyte");
-            var ptrResult = DetectByte(imagebyte, imagebyte.LongLength);
+            ZeroThrow(enginePtr);
+            if (imagebyte == null) throw new ArgumentNullException(nameof(imagebyte));
+            var ptrResult = DetectByte(enginePtr, imagebyte, imagebyte.LongLength);
             return ConvertResult(ptrResult);
         }
 
@@ -192,8 +189,9 @@ namespace PaddleOCRSharp
         /// <returns>OCR识别结果</returns>
         public OCRResult DetectTextBase64(string imagebase64)
         {
-            if (imagebase64 == null || imagebase64 == "") throw new ArgumentNullException("imagebase64");
-            IntPtr ptrResult = DetectBase64(imagebase64);
+            ZeroThrow(enginePtr);
+            if (string.IsNullOrEmpty(imagebase64)) throw new ArgumentNullException(nameof(imagebase64));
+            IntPtr ptrResult = DetectBase64(enginePtr, imagebase64);
             return ConvertResult(ptrResult);
         }
         /// <summary>
@@ -206,8 +204,9 @@ namespace PaddleOCRSharp
         /// <returns>OCR识别结果</returns>
         public OCRResult DetectText(IntPtr imgPtr, int nWidth, int nHeight, int nChannel)
         {
-            if (imgPtr ==   IntPtr.Zero) throw new ArgumentNullException("imgPtr");
-            IntPtr ptrResult = DetectByteData(imgPtr, nWidth, nHeight, nChannel);
+            ZeroThrow(enginePtr);
+            if (imgPtr ==   IntPtr.Zero) throw new ArgumentNullException(nameof(imgPtr));
+            IntPtr ptrResult = DetectByteData(enginePtr, imgPtr, nWidth, nHeight, nChannel);
             return ConvertResult(ptrResult);
         }
         /// <summary>
@@ -223,7 +222,7 @@ namespace PaddleOCRSharp
                 var err = GetLastError();
                 if (!string.IsNullOrEmpty(err))
                 {
-                    throw new Exception("内部遇到错误：" + err);
+                    throw new Exception("PaddleOCR Err：" + err);
                 }
                 return result;
             }
@@ -356,7 +355,7 @@ namespace PaddleOCRSharp
         /// <returns>是否成功，在初始化前调用会导致失败</returns>
         public bool ModifyParameter(ModifyParameter parameter)
         {
-            return libModifyParameter(parameter);
+            return libModifyParameter(enginePtr, parameter);
         }
         /// <summary>
         /// 是否启用检测结果矩形处理,单个文字容易检测成菱形，处理成正矩形，以提高识别识别准确度。仅适用于水平文字。
@@ -364,16 +363,17 @@ namespace PaddleOCRSharp
         /// <param name="enable"></param>
         public void EnableDetUseRect(bool enable)
         {
-             libEnableDetUseRect(enable);
+             libEnableDetUseRect(enginePtr, enable);
         }
 
         #region Dispose
         /// <summary>
         /// 释放对象
         /// </summary>
-        public override void Dispose()
+        public  void Dispose()
         {
-            FreeEngine();
+            FreeEngine(enginePtr);
+            enginePtr = 0;
         }
         #endregion
     }

@@ -3,7 +3,7 @@
 // Copyright (c) 2025 raoyutian All Rights Reserved.
 //
 //2025-03-15 优化读取配置文件
-
+//2025-06-12 修改支持多实例
 
 package main
 
@@ -55,14 +55,14 @@ if err != nil {
     fmt.Println(err)
 }
 
-Initjson.Call(strPtr(root+"\\inference\\PP-OCRv5_mobile_det_infer"),
+ptr,_,_:=Initjson.Call(strPtr(root+"\\inference\\PP-OCRv5_mobile_det_infer"),
 strPtr(root+"\\inference\\ch_ppocr_mobile_v2.0_cls_infer"),
 strPtr(root+"\\inference\\PP-OCRv5_mobile_rec_infer"),
 strPtr(root+"\\inference\\ppocr_keys.txt"),strPtr(string(jsonconfig)))//调用Initializejson方法进行初始化
 
 //启用单字节编码返回json串（默认为Unicode，有空格，go不能显示全）
 enableANSI.Call(1)//0，unicode编码，1，ANSI编码
-enableJson.Call(0)//0，返回纯字符串结果，1，返回json字符串结果
+enableJson.Call(uintptr(uint64(ptr)),0)//0，返回纯字符串结果，1，返回json字符串结果
 
 files, err := ioutil.ReadDir(root+"\\image")//读取image文件夹内的所有文件
     if err != nil {
@@ -73,7 +73,7 @@ files, err := ioutil.ReadDir(root+"\\image")//读取image文件夹内的所有�
 for _, file := range files {
      fmt.Println(file.Name())
      start := time.Now() // 记录开始时间   
-     res, _, _:=detect.Call(strPtr(root+"\\image\\"+file.Name()))  //调用Detect方法进行识别
+     res, _, _:=detect.Call(uintptr(uint64(ptr)),strPtr(root+"\\image\\"+file.Name()))  //调用Detect方法进行识别
      p_result := (*C.char)(unsafe.Pointer(res))//处理字符串指针
      end := time.Now()   // 记录结束时间
      elapsed := end.Sub(start) // 计算开始和结束时间的差值

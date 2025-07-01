@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace PaddleOCRSharpDemo
@@ -117,10 +118,16 @@ namespace PaddleOCRSharpDemo
                 richTextBox1.Show();
                 dataGridView1.Hide();
                 if (bmp == null) return;
-                dt1 = DateTime.Now;
-                OCRResult ocrResult = engine.DetectText(imagebyte);
-                dt2 = DateTime.Now;
-                ShowOCRResult(ocrResult);
+                Task.Run(() =>
+                {
+                    dt1 = DateTime.Now;
+                    OCRResult ocrResult = engine.DetectText(imagebyte);
+                    dt2 = DateTime.Now;
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        ShowOCRResult(ocrResult);
+                    }));
+                });
 
             }
         }
@@ -154,11 +161,16 @@ namespace PaddleOCRSharpDemo
             dataGridView1.Hide();
             if (bmp == null) return;
 
-            dt1 = DateTime.Now;
-            OCRResult ocrResult = engine.DetectText(imagebyte);
-            dt2 = DateTime.Now;
-            ShowOCRResult(ocrResult);
-
+            Task.Run(() =>
+            {
+                dt1 = DateTime.Now;
+                OCRResult ocrResult = engine.DetectText(imagebyte);
+                dt2 = DateTime.Now;
+                this.BeginInvoke(new Action(() =>
+                {
+                    ShowOCRResult(ocrResult);
+                }));
+            });
         }
 
         /// <summary>
@@ -179,16 +191,16 @@ namespace PaddleOCRSharpDemo
             {
                 bmp = (Bitmap)screenCapturer.Image;
                 imageView1.Image = bmp;
-                try
+                Task.Run(() =>
                 {
                     dt1 = DateTime.Now;
                     OCRResult ocrResult = engine.DetectText(bmp);
                     dt2 = DateTime.Now;
-                    ShowOCRResult(ocrResult);
-                }
-                catch (Exception ex)
-                {
-                }
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        ShowOCRResult(ocrResult);
+                    }));
+                });
 
             }
             this.Show();
@@ -203,19 +215,16 @@ namespace PaddleOCRSharpDemo
             bmp = GetClipboardImage();
 
             imageView1.Image = bmp;
-            
-                try
+            Task.Run(() =>
             {
                 dt1 = DateTime.Now;
                 OCRResult ocrResult = engine.DetectText(bmp);
                 dt2 = DateTime.Now;
-                ShowOCRResult(ocrResult);
-
-                }
-                catch (Exception ex)
+                this.BeginInvoke(new Action(() =>
                 {
-                }
-            
+                    ShowOCRResult(ocrResult);
+                }));
+            });
         }
         /// <summary>
         /// 本地文件表格
@@ -278,21 +287,10 @@ namespace PaddleOCRSharpDemo
             lastocrResult = ocrResult;
             richTextBox1.Clear();
             Bitmap bitmap = (Bitmap)this.imageView1.Image;
-
-            if (toolStripComboBox1.Text == "简单显示")
+           
+            foreach (var item in ocrResult.TextBlocks)
             {
-                foreach (var item in ocrResult.TextBlocks)
-                {
-                    richTextBox1.AppendText(item.Text + "\n");
-
-                }
-            }
-            else if (toolStripComboBox1.Text == "详细显示")
-            {
-                foreach (var item in ocrResult.TextBlocks)
-                {
-                    richTextBox1.AppendText(item.ToString() + "\n");
-                }
+               richTextBox1.AppendText(item.Text + "\n");
             }
 
             try

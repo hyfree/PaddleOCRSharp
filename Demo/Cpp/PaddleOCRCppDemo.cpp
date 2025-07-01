@@ -51,22 +51,22 @@ int main()
 	imagepath += "\\image"; 
 	vector<string> images;
 	getFiles(imagepath, images);
-
-	Initialize(const_cast<char*>(det_infer.c_str()),
+	
+	auto engine_p=Initialize(const_cast<char*>(det_infer.c_str()),
 							 const_cast<char*>(cls_infer.c_str()), 
 						     const_cast<char*>(rec_infer.c_str()),
 							 const_cast<char*>(ocrkeys.c_str()),
 		                     parameter);
 	
 	std::wcout.imbue(std::locale("chs"));//防止中文显示乱码
-	EnableJsonResult(false);//直接显示纯文本，如果开启，则显示json格式字符串，包括坐标，置信度等
+	EnableJsonResult(engine_p,false);//直接显示纯文本，如果开启，则显示json格式字符串，包括坐标，置信度等
 
 	if (images.size() > 0)
 	{
 		for (size_t i = 0; i < images.size(); i++)
 		{ 
 		    auto	start = std::chrono::steady_clock::now();
-			  wstring  result = (WCHAR*)Detect( const_cast<char*>(images[i].c_str()));
+			  wstring  result = (WCHAR*)Detect(engine_p, const_cast<char*>(images[i].c_str()));
 	      	std::wcout << result << endl;
 			auto	end = std::chrono::steady_clock::now();
 			auto duration=	duration_cast<milliseconds>(end - start);
@@ -76,7 +76,7 @@ int main()
 	}
 	try
 	{
-		FreeEngine();
+		FreeEngine(engine_p);
 	}
 	catch (const std::exception& e)
 	{
