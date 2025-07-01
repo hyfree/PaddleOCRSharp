@@ -17,9 +17,9 @@
 
 - 新增支持创建多个OCR引擎实例，可以在同一个进程使用不同的模型
 
-    engine1 = new PaddleOCREngine("中文模型配置");
-    engine2 = new PaddleOCREngine("法语模型配置");
-    engine3 = new PaddleOCREngine("英语模型配置");
+        engine1 = new PaddleOCREngine("中文模型配置");
+        engine2 = new PaddleOCREngine("法语模型配置");
+        engine3 = new PaddleOCREngine("英语模型配置");
 
  - 新增接口 ** DetectText(IntPtr p_cvmat)** ，支持直接识别opencvSharp、Emgucv等C#的Mat
 
@@ -31,8 +31,8 @@
 
 - 优化PaddleOCR.dll自动加载路径
   
-    支持把非托管dll和模型文件夹同时放在任意一个子目录下。 
-    修复asp.net framework项目默认自动加载依赖找不到PaddeOCR问题。
+        支持把非托管dll和模型文件夹同时放在任意一个子目录下。 
+        修复asp.net framework项目默认自动加载依赖找不到PaddeOCR问题。
 
 - 修复Paddle底层跨线程使用报错的问题
 
