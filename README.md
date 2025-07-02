@@ -87,7 +87,7 @@ OCR识别模型库支持官方所有的模型，也支持自己训练的模型�
 |en_PP-OCRv3  |10M  |[英文数字v3](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv3/en_v3.zip)|   |
 |ch_PP-OCRv4  |14M  |[中英文轻量v4](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv4/ch_PP-OCRv4.zip)|   |
 |en_PP-OCRv4  |12M  |[英文数字v4](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv4/en_PP-OCRv4.zip)|   |
-|PP-OCRv5     |18M  |中英文轻量v5](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv5/PP-OCRv5_mobile.zip)|   |
+|PP-OCRv5     |18M  |[中英文轻量v5](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv5/PP-OCRv5_mobile.zip)|   |
 
 ## PaddleOCRSharp适合哪些场景
 
