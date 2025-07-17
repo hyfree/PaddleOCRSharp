@@ -9,6 +9,10 @@ Paddle.Runtime.win_x64为通用运行时包，也可以在C++项目中安装使�
 PaddleClasSharp和PaddleSegSharp，从4.4.0版本开始，都依赖Paddle.Runtime.win_x64 包。
 如果安装了仍有提示，建议卸载旧版并删除旧版的文件，重新安装新版nuget包。
 
+Paddle.Runtime.win_x64 3.0以上版本只能用于PaddleOCRSharp v5.0以及以上版本。
+PaddleOCRSharp v5.0 以下版本只能Paddle.Runtime.win_x64 v2.6.1.1
+
+
 #### Q： PaddleOCRSharp是否支持linux?
 
 PaddleOCRSharp从4.5.0版本开始，支持跨平台linux。支持统信UOS、麒麟、ubuntu、CentOS8系统。支持x86架构和ARM64架构的的CPU。跨平台linux需要付费获取相关运行.so文件
