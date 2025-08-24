@@ -15,7 +15,7 @@
 |属性名称|类型|默认值|说明|
 |---|---|---|---|
 |use_gpu           |bool  |false | 是否使用GPU，免费版此属性无效。GPU版本默认为true|
-|gpu_id            |int   |false | GPU id，使用GPU时有效|
+|gpu_id            |int   |0 | GPU id，使用GPU时有效，windows下只能是0|
 |gpu_mem           |int   |4000  |申请的GPU内存|
 |cpu_math_library_num_threads         |int   |10    | CPU预测时的线程数，在机器核数充足的情况下，该值越大，预测速度越快|
 |enable_mkldnn     |bool  |true | 是否使用mkldnn库|
