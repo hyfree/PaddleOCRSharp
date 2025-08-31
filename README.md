@@ -53,9 +53,10 @@ net5.0;net6.0;net7.0;net8.0;net9.0
 PaddleOCRSharp      //该文件夹包含.NET对PaddleOCR封装类库项目
 Demo                //该文件夹包含OCR示例Demo文件夹
 |--Cpp              //C++调用示例项目
-|--CSharp           //.NET调用示例项目
+|--CSharp           //C#调用示例项目
 |--python           //python调用示例项目
 |--Go               //Golang调用示例项目
+|--VB.NET           //VB.NET调用示例项目
 |--win_runtime_x64  // windows平台全部依赖文件
 ```
  
@@ -65,13 +66,15 @@ Demo                //该文件夹包含OCR示例Demo文件夹
 
 #### 1. [C++使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Cpp) 
 
-#### 2. [.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/UseInCsharp.md) 
+#### 2. [C#使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/UseInCsharp.md) 
 
-#### 3. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
+#### 3. [VB.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/VB.NET) 
 
-#### 4. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/Go/PaddleOCRgo.go) 
+#### 4. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
 
-#### 5. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
+#### 5. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/Go/PaddleOCRgo.go) 
+
+#### 6. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
 
 
 ## OCR模型
