@@ -66,13 +66,13 @@ Demo                //该文件夹包含OCR示例Demo文件夹
 
 #### 1. [C++使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Cpp) 
 
-#### 2. [C#使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/UseInCsharp.md) 
+#### 2. [C#使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/master/doc/UseInCsharp.md) 
 
-#### 3. [VB.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/VB.NET) 
+#### 3. [VB.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/master/Demo/VB.NET) 
 
-#### 4. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
+#### 4. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/master/Demo/python/PaddleOCRCppPython.py) 
 
-#### 5. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/Go/PaddleOCRgo.go) 
+#### 5. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/bmaster/Demo/Go/PaddleOCRgo.go) 
 
 #### 6. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
 
