@@ -1,4 +1,11 @@
-﻿#include <PaddleOCR.h>
+﻿#include <include/yt_PaddleOCR.h>
+#include <iostream>
+#include <Windows.h>
+#include <tchar.h>
+#include "string"
+#include <string.h>
+#include <io.h> 
+#include <chrono>
 using namespace std;
 using namespace chrono;
 
@@ -28,25 +35,26 @@ void getFiles(string path, vector<string>& files)
 }
 
 int main()
-{  
+{
+	std::wcout.imbue(std::locale("chs"));//防止中文显示乱码
+	//采用默认值
 	OCRParameter parameter;
-	parameter.enable_mkldnn = true;
-	parameter.cpu_math_library_num_threads = 4;
-	parameter.max_side_len = 960;
+	
+	//获取当前exe目录
 	char path[MAX_PATH];
 	GetCurrentDirectoryA(MAX_PATH, path);
+	
+	//使用PP-OCRv5_mobile
 	string cls_infer(path);
-
-	//V5
 	cls_infer += "\\inference\\ch_ppocr_mobile_v2.0_cls_infer";
 	string rec_infer(path);
 	rec_infer += "\\inference\\PP-OCRv5_mobile_rec_infer";
 	string det_infer(path);
 	det_infer += "\\inference\\PP-OCRv5_mobile_det_infer";
 	string ocrkeys(path);
-	//ocrkeys += "\\inference\\ppocr_keys.txt";
-
-
+	ocrkeys += "\\inference\\ppocr_keys.txt";
+	
+	//待识别图片文件夹
 	string imagepath(path);
 	imagepath += "\\image"; 
 	vector<string> images;
@@ -58,7 +66,7 @@ int main()
 							 const_cast<char*>(ocrkeys.c_str()),
 		                     parameter);
 	
-	std::wcout.imbue(std::locale("chs"));//防止中文显示乱码
+	
 	EnableJsonResult(engine_p,false);//直接显示纯文本，如果开启，则显示json格式字符串，包括坐标，置信度等
 
 	if (images.size() > 0)
@@ -82,6 +90,7 @@ int main()
 	{
 		std::wcout << e.what();
 	}
+	//阻塞界面，防止控制台直接关闭
 	std::cin.get();
 }
 

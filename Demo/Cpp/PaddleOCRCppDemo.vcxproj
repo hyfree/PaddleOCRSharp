@@ -136,7 +136,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>./;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)PaddleOCR;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -144,9 +144,8 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>
-      </AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)PaddleOCR\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>PaddleOCR.lib</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>
       </IgnoreSpecificDefaultLibraries>
     </Link>
@@ -155,20 +154,23 @@
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="PaddleOCRCppDemo.cpp" />
+    <ClCompile Include="src\PaddleOCRCppDemo.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\yt_PaddleOCR.h" />
-    <ClInclude Include="include\yt_Parameter.h" />
-    <ClInclude Include="PaddleOCR.h" />
+    <ClInclude Include="PaddleOCR\include\yt_PaddleOCR.h" />
+    <ClInclude Include="PaddleOCR\include\yt_Parameter.h" />
   </ItemGroup>
   <ItemGroup>
-    <Library Include="lib\PaddleOCR.lib" />
+    <Library Include="PaddleOCR\lib\PaddleOCR.lib" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="lib\PaddleOCR.dll" />
+    <None Include="build_win_vs2019.bat" />
     <None Include="lib\PaddleOCR.pdb" />
     <None Include="packages.config" />
+    <None Include="PaddleOCR\lib\PaddleOCR.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
