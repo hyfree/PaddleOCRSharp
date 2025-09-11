@@ -11,7 +11,7 @@
 
 本项目支持官方所有公开的通用OCR模型，如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型（PP-OCRv5，1.8+万字符字典模型）：
 
-&#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86的CPU上使用，CPU指令集需要包含AVX2指令集。
+&#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
 
 &#9733;windows下版本有免费开源版、CPU加速版(付费版)、GPU加速版(付费版)
 
