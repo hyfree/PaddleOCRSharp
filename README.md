@@ -11,7 +11,7 @@
 
 本项目支持官方所有公开的通用OCR模型，如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型（PP-OCRv5，1.8+万字符字典模型）：
 
-&#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86的CPU上使用，CPU指令集需要包含AVX指令集。
+&#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
 
 &#9733;windows下版本有免费开源版、CPU加速版(付费版)、GPU加速版(付费版)
 
@@ -53,9 +53,10 @@ net5.0;net6.0;net7.0;net8.0;net9.0
 PaddleOCRSharp      //该文件夹包含.NET对PaddleOCR封装类库项目
 Demo                //该文件夹包含OCR示例Demo文件夹
 |--Cpp              //C++调用示例项目
-|--CSharp           //.NET调用示例项目
+|--CSharp           //C#调用示例项目
 |--python           //python调用示例项目
 |--Go               //Golang调用示例项目
+|--VB.NET           //VB.NET调用示例项目
 |--win_runtime_x64  // windows平台全部依赖文件
 ```
  
@@ -65,13 +66,15 @@ Demo                //该文件夹包含OCR示例Demo文件夹
 
 #### 1. [C++使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Cpp) 
 
-#### 2. [.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/UseInCsharp.md) 
+#### 2. [C#使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/doc/UseInCsharp.md) 
 
-#### 3. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/python/PaddleOCRCppPython.py) 
+#### 3. [VB.NET使用PaddleOCRSharp](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/VB.NET) 
 
-#### 4. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/Demo/Go/PaddleOCRgo.go) 
+#### 4. [python使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/python/PaddleOCRCppPython.py) 
 
-#### 5. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
+#### 5. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Go/PaddleOCRgo.go) 
+
+#### 6. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
 
 
 ## OCR模型
@@ -127,6 +130,8 @@ PaddleOCRSharp凭借其强大的OCR功能和广泛的应用场景，成为了.NE
 -----
 #### 定制开发联系QQ：277784829
 -----
+#### [公司官网](https://www.yingtianit.com)
+
 
 -----
 ###  如果您在工作中受益于该项目，请考虑下支持我的工作。
