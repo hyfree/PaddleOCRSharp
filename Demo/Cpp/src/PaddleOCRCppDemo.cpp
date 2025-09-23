@@ -1,11 +1,34 @@
-﻿#include <include/yt_PaddleOCR.h>
+﻿#include <string.h>
+#include <string>
+#include <codecvt>
+#include <vector>
+
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iterator> 
+#include <chrono>
+
+#include <include/yt_PaddleOCR.h>
+#ifdef _WIN32
 #include <Windows.h>
 #include <tchar.h>
-#include "string"
-#include <string.h>
-#include <io.h> 
-#include <chrono>
+#include <io.h>
+#else
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <dirent.h>
+#endif // __WIN32
+
+#ifdef _WIN32
+#define OS_PATH_SEP "\\"
+#else
+#define OS_PATH_SEP "/"
+#endif
+
+#define coutEnd(str) std::cout << (str) << std::endl
+
 using namespace std;
 using namespace chrono;
 
@@ -37,8 +60,7 @@ void getFiles(string path, vector<string>& files)
 int main()
 {
 	std::wcout.imbue(std::locale("chs"));//防止中文显示乱码
-	//采用默认值
-	OCRParameter parameter;
+	 
 	
 	//获取当前exe目录
 	char path[MAX_PATH];
@@ -59,12 +81,27 @@ int main()
 	imagepath += "\\image"; 
 	vector<string> images;
 	getFiles(imagepath, images);
-	
-	auto engine_p=Initialize(const_cast<char*>(det_infer.c_str()),
+
+	string  modelpath(path);
+	modelpath = modelpath + OS_PATH_SEP + "inference";
+	string config(path);
+	config = modelpath + OS_PATH_SEP + "PaddleOCR.config.json";
+	char* parameterjson;
+	std::ifstream inputFile(config, ios::in);
+
+	stringstream strstream;
+	strstream << inputFile.rdbuf(); // 将文件内容读入stringstream
+
+	string json = strstream.str();
+	parameterjson = (char*)json.c_str();
+	coutEnd(json);
+	printf("读取配置文件/inference/PaddleOCR.config.json成功。\n");
+
+	auto engine_p=Initializejson(const_cast<char*>(det_infer.c_str()),
 							 const_cast<char*>(cls_infer.c_str()), 
 						     const_cast<char*>(rec_infer.c_str()),
 							 const_cast<char*>(ocrkeys.c_str()),
-		                     parameter);
+	           	 const_cast<char*>(json.c_str()));
 	
 	
 	EnableJsonResult(engine_p,false);//直接显示纯文本，如果开启，则显示json格式字符串，包括坐标，置信度等
