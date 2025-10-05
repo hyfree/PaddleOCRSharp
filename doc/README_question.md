@@ -12,6 +12,8 @@ PaddleClasSharp和PaddleSegSharp，从4.4.0版本开始，都依赖Paddle.Runtim
 Paddle.Runtime.win_x64 3.0以上版本只能用于PaddleOCRSharp v5.0以及以上版本。
 PaddleOCRSharp v5.0 以下版本只能Paddle.Runtime.win_x64 v2.6.1.1
 
+asp.net项目，在引擎实例化前，手动指定加载路径（V5.1版以后不需要）：EngineBase.PaddleOCRdllPath = Path.Combine(Environment.CurrentDirectory, "bin");
+V5.1版以后采用自动搜索目录下所有文件夹，自动搜索和加载PaddleOCR.dll文件
 
 #### Q： PaddleOCRSharp是否支持linux?
 
