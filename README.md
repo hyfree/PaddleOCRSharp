@@ -1,4 +1,4 @@
-### 简体中文 | [English](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/README_en.md)     |[更新记录](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_update.md)
+### 简体中文    |[更新记录](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_update.md)
 
 
 #### 如果项目对你有用或者喜欢，那就点个赞&#9733; 。谢谢！
