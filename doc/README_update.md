@@ -3,25 +3,39 @@
 
 ###  （计划）
 
-
-适配新表格模型
-
-增加印章识别模块
-
 增加表格分类模块
 
-取消.NET 3.5框架支持
-
 取消主框架中Bitmap格式支持，改为扩展库中支持
-
-免费版不再支持.pdmodel格式模型
-
-修改版本号规则（按年例如：2025.3.0）
-
-优化推理框架Paddle的一些问题
-
-移除部分无效的参数字段，以及配置文件中无效的字段
  
+增加自动判断方向功能
+
+
+###  v6.0.0(2025-11-12)
+
+ **核心库PaddleOCR修改：** 
+
+升级Paddle依赖库版本到3.2.2，优化推理框架Paddle的一些问题，为Paddle推理库加上版本信息，以及修改底层库dll文件名，避免文件名冲突，并优化GPU版推理库；
+
+新增文档校正模块；
+
+表格模型默认采用新版表格识别模型；
+
+此版本开始不再支持旧版格式模型(.pdmodel)；
+
+文字识别初始化接口Initialize、Initializejson删除 **keys** 参数；
+
+表格识别初始化接口StructureInitialize、StructureInitializejson删除 **keys、table_char_dict_path** 参数；
+
+优化文字识别精度与性能，性能提升约10~20%。
+
+
+ **PaddleOCRSharp库修改：** 
+
+取消.NET3.5框架支持，新增.NET10.0支持；
+
+PaddleOCRSharp库中，OCRModelConfig类删除 **keys** 属性,StructureModelConfig类删除 **table_char_dict_path** 属性；
+
+
 
 ###  v5.1.0（2025-07-01）
 
