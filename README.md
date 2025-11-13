@@ -9,7 +9,7 @@
 
 **PaddleOCRSharp**封装极其简化，实际调用仅几行代码，极大的方便了中下游开发者的使用和降低了PaddleOCR的使用入门级别，同时提供不同的.NET框架使用，方便各个行业应用开发与部署。Nuget包即装即用，可以离线部署，不需要网络就可以识别的高精度中英文OCR。  
 
-本项目支持官方所有公开的通用OCR模型，如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型（PP-OCRv5，1.8+万字符字典模型）：
+本项目支持官方所有公开的通用OCR模型（6.0.0版本开始不再支持。pdmodel格式模型），如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型（PP-OCRv5，1.8+万字符字典模型）：
 
 &#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
 
@@ -20,9 +20,9 @@
 本项目目前支持以下.NET框架（linux版本仅支持net6.0及以上框架）：
 
 ```
-net35;net40;net45;net451;net452;net46;net461;net462;net47;net471;net472;net48;net481;
+net40;net45;net451;net452;net46;net461;net462;net47;net471;net472;net48;net481;
 netstandard2.0;netcoreapp3.1;
-net5.0;net6.0;net7.0;net8.0;net9.0
+net5.0;net6.0;net7.0;net8.0;net9.0;net10.0
 
 ```
 
@@ -75,22 +75,6 @@ Demo                //该文件夹包含OCR示例Demo文件夹
 #### 5. [Go使用PaddleOCR](https://gitee.com/raoyutian/PaddleOCRSharp/tree/master/Demo/Go/PaddleOCRgo.go) 
 
 #### 6. [Rust使用PaddleOCR](https://gitee.com/toobo/PaddleOCRRust) 
-
-
-## OCR模型
-------
-OCR识别模型库支持官方所有的模型，也支持自己训练的模型。完全按照飞桨OCR接口搭桥。
-本项目部署自带的一种轻量版8.6M模型库、服务器版模型库（更准确，需要自行下载），可以自行更改模型库适用实际需求。
-
-|模型名称|模型大小|下载地址|备注|
-|---|---|---|---|
-|ch_PP-OCRv2  |10M  |[中英文轻量v2](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv2/inference.zip)  | |
-|en_PP-OCRv2  |4M   |[英文数字v2](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv2/en.zip)  |  |
-|ch_PP-OCRv3  |12M  |[中英文轻量v3](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv3/inference_v3.zip)|   |
-|en_PP-OCRv3  |10M  |[英文数字v3](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv3/en_v3.zip)|   |
-|ch_PP-OCRv4  |14M  |[中英文轻量v4](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv4/ch_PP-OCRv4.zip)|   |
-|en_PP-OCRv4  |12M  |[英文数字v4](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv4/en_PP-OCRv4.zip)|   |
-|PP-OCRv5     |18M  |[中英文轻量v5](https://gitee.com/raoyutian/PaddleOCRSharp/raw/master/models/PP-OCRv5/PP-OCRv5_mobile.zip)|   |
 
 ## PaddleOCRSharp适合哪些场景
 
