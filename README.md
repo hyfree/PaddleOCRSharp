@@ -1,7 +1,6 @@
-### 简体中文    |[更新记录](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_update.md)
+## 官网地址：[广州英田信息科技有限公司](https://www.yingtianit.com)
 
-
-#### 如果项目对你有用或者喜欢，那就点个赞&#9733; 。谢谢！
+### 简体中文    |[更新记录](https://gitee.com/raoyutian/PaddleOCRSharp/blob/master/doc/README_update.md)  | 如果项目对你有用或者喜欢，那就点个赞&#9733; 。谢谢！
 
 ## 介绍
 ----
@@ -114,7 +113,7 @@ PaddleOCRSharp凭借其强大的OCR功能和广泛的应用场景，成为了.NE
 -----
 #### 定制开发联系QQ：277784829
 -----
-#### [公司官网](https://www.yingtianit.com)
+
 
 
 -----
