@@ -20,8 +20,8 @@
 
 ```
 net40;net45;net451;net452;net46;net461;net462;net47;net471;net472;net48;net481;
-netstandard2.0;netcoreapp3.1;
-net5.0;net6.0;net7.0;net8.0;net9.0;net10.0
+netstandard2.0;
+net6.0;net7.0;net8.0;net9.0;net10.0
 
 ```
 
