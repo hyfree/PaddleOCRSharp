@@ -8,11 +8,11 @@
 
 **PaddleOCRSharp**封装极其简化，实际调用仅几行代码，极大的方便了中下游开发者的使用和降低了PaddleOCR的使用入门级别，同时提供不同的.NET框架使用，方便各个行业应用开发与部署。Nuget包即装即用，可以离线部署，不需要网络就可以识别的高精度中英文OCR。  
 
-本项目支持官方所有公开的通用OCR模型（6.0.0版本开始不再支持。pdmodel格式模型），如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型（PP-OCRv5，1.8+万字符字典模型）：
+本项目支持官方所有公开的通用OCR模型（6.0.0版本开始不再支持.pdmodel格式模型），如：PPOCRV2、PPOCRV3、PPOCRV4、PP-OCRv4_server、PP-OCRv4_server_doc（1.5万字符字典模型）。PP-OCRV5、PP-OCRv5_server、en_PP-OCRV5，最新版默认使用中英文V5模型PP-OCRv5：
 
-&#9733;windows系统支持:win7SP1、win10、win11、winserver2012R2、winserver2016、winserver2019、winserver2022等。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
+&#9733;windows系统支持:win7SP1_x64、win10_x64及以上、winserver2012R2_x64及以上。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
 
-&#9733;windows下版本有免费开源版、CPU加速版(付费版)、GPU加速版(付费版)
+&#9733;windows下版本有免费版、CPU加速版(付费版)、GPU加速版(付费版)
 
 &#9733;linux系统支持(付费版)：统信UOS、麒麟、ubuntu、CentOS8等绿色离线部署，支持docker部署。支持国产CPU如华为鲲鹏、飞腾、海光、兆芯等CPU。
 
@@ -27,9 +27,9 @@ net6.0;net7.0;net8.0;net9.0;net10.0
 
 ## 特点
 
-&#9733; $\color{#0000FF}{高度集成}$：**PaddleOCRSharp**将百度飞桨PaddleOCR的核心功能完美集成到.NET平台，让开发者无需关心底层实现，只需调用相应接口即可实现OCR功能。
+&#9733; $\color{#0000FF}{高度集成}$：**PaddleOCRSharp**将OCR的核心功能完美集成到.NET平台，让开发者无需关心底层实现，只需调用相应接口即可实现OCR功能。
 
-&#9733; $\color{#0000FF}{性能卓越}$：得益于百度飞桨PaddleOCR的高效算法和对PaddleOCR代码的部分算法优化，**PaddleOCRSharp**在保持高度集成的同时，也保证了卓越的性能表现。
+&#9733; $\color{#0000FF}{性能卓越}$：核心代码全部采用C++编译，并进行高度优化，**PaddleOCRSharp**在保持高度集成的同时，也保证了卓越的性能表现。
 
 &#9733; $\color{#0000FF}{易于使用}$：**PaddleOCRSharp**提供了丰富的API接口和详细的文档说明，让开发者能够轻松上手，快速实现OCR功能。
 
