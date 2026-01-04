@@ -12,7 +12,7 @@
 
 &#9733;windows系统支持:win7SP1_x64、win10_x64及以上、winserver2012R2_x64及以上。免费版支持在x86_64的CPU上使用，CPU指令集需要包含AVX2指令集。
 
-&#9733;windows下版本有免费版、CPU加速版(付费版)、GPU加速版(付费版)
+&#9733;windows下普通版限时免费、CPU加速版(付费版)、GPU加速版(付费版)
 
 &#9733;linux系统支持(付费版)：统信UOS、麒麟、ubuntu、CentOS8等绿色离线部署，支持docker部署。支持国产x86架构和ARM64架构的的CPU，如华为鲲鹏、飞腾、倚天、瑞芯微芯片、海光、兆芯等CPU。
 
